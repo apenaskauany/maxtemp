@@ -1,0 +1,1447 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maxtemp – Aquecimento de Piscinas Full Inverter | Calor Inteligente</title>
+<meta name="description" content="Com Maxtemp, sua piscina sempre é verão. Tecnologia Full Inverter com COP 15,8 – pague até 80% menos na conta de luz. Fabricante desde 1996.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=Barlow:ital,wght@0,300;0,400;0,500;0,600;1,300&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --c-bg:#07090F;
+  --c-bg2:#0D1220;
+  --c-card:#111828;
+  --c-card2:#161F30;
+  --c-border:#1E2A3E;
+  --c-orange:#FF6B1A;
+  --c-orange-glow:rgba(255,107,26,.15);
+  --c-gold:#C9A030;
+  --c-blue:#00C2FF;
+  --c-blue-glow:rgba(0,194,255,.12);
+  --c-text:#E4E8F4;
+  --c-muted:#7A8499;
+  --c-dim:#4A5568;
+  --radius:12px;
+  --radius-lg:20px;
+  --font-head:'Barlow Condensed',sans-serif;
+  --font-body:'Barlow',sans-serif;
+  --font-mono:'JetBrains Mono',monospace;
+  --transition:0.3s cubic-bezier(.4,0,.2,1);
+}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--c-bg);color:var(--c-text);font-family:var(--font-body);font-size:17px;line-height:1.6;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{cursor:pointer;border:none;font-family:inherit}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--c-bg2)}
+::-webkit-scrollbar-thumb{background:var(--c-border);border-radius:3px}
+
+/* ── NAVBAR ── */
+#navbar{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  padding:0 48px;height:80px;
+  display:flex;align-items:center;justify-content:space-between;
+  transition:var(--transition);
+  background:transparent;
+}
+#navbar.solid{
+  background:rgba(7,9,15,.95);
+  border-bottom:1px solid var(--c-border);
+  backdrop-filter:blur(20px);
+}
+.nav-logo img{height:44px;width:auto}
+.nav-links{display:flex;gap:36px;list-style:none}
+.nav-links a{font-size:14px;font-weight:500;letter-spacing:.04em;color:rgba(228,232,244,.75);transition:color var(--transition)}
+.nav-links a:hover{color:var(--c-text)}
+.nav-cta{
+  background:var(--c-orange);color:#fff;
+  padding:11px 24px;border-radius:8px;
+  font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  transition:all var(--transition);white-space:nowrap;
+}
+.nav-cta:hover{background:#ff7f38;transform:translateY(-1px);box-shadow:0 8px 24px rgba(255,107,26,.35)}
+.hamburger{display:none;flex-direction:column;gap:5px;background:none;padding:4px}
+.hamburger span{display:block;width:24px;height:2px;background:var(--c-text);border-radius:2px;transition:var(--transition)}
+
+/* ── HERO ── */
+#hero{
+  position:relative;min-height:100vh;
+  display:flex;align-items:center;
+  overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:linear-gradient(135deg,#07090F 0%,#0A1529 40%,#071020 100%);
+}
+.hero-grid{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(0,194,255,.04) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,194,255,.04) 1px,transparent 1px);
+  background-size:60px 60px;
+}
+.hero-glow{
+  position:absolute;top:-20%;right:-10%;
+  width:700px;height:700px;border-radius:50%;
+  background:radial-gradient(circle,rgba(0,194,255,.08) 0%,transparent 70%);
+  pointer-events:none;
+}
+.hero-glow2{
+  position:absolute;bottom:-10%;left:-5%;
+  width:600px;height:600px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,107,26,.06) 0%,transparent 70%);
+  pointer-events:none;
+}
+.hero-pool{
+  position:absolute;right:0;bottom:0;top:0;width:55%;
+  background:url('https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=1200&q=80') center/cover;
+  mask-image:linear-gradient(to right,transparent 0%,rgba(0,0,0,.3) 25%,rgba(0,0,0,.85) 60%,#000 100%);
+  -webkit-mask-image:linear-gradient(to right,transparent 0%,rgba(0,0,0,.3) 25%,rgba(0,0,0,.85) 60%,#000 100%);
+  opacity:.45;
+}
+.hero-inner{
+  position:relative;z-index:2;
+  max-width:1280px;margin:0 auto;padding:120px 48px 80px;
+  display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;
+  width:100%;
+}
+.hero-content{}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(0,194,255,.1);border:1px solid rgba(0,194,255,.2);
+  color:var(--c-blue);border-radius:100px;
+  padding:6px 16px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+  margin-bottom:28px;
+}
+.hero-badge .dot{width:6px;height:6px;border-radius:50%;background:var(--c-blue);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.hero-h1{
+  font-family:var(--font-head);
+  font-size:clamp(48px,6vw,82px);line-height:1.0;font-weight:800;
+  letter-spacing:-.01em;margin-bottom:24px;
+}
+.hero-h1 em{font-style:normal;color:var(--c-orange)}
+.hero-sub{
+  font-size:clamp(15px,1.6vw,18px);color:rgba(228,232,244,.75);
+  line-height:1.65;max-width:540px;margin-bottom:44px;
+}
+.hero-seals{
+  display:flex;gap:20px;flex-wrap:wrap;margin-bottom:44px;
+}
+.seal{
+  display:flex;align-items:center;gap:10px;
+  background:rgba(255,255,255,.04);border:1px solid var(--c-border);
+  border-radius:10px;padding:10px 16px;
+  font-size:12px;font-weight:600;letter-spacing:.04em;
+}
+.seal-icon{
+  width:32px;height:32px;border-radius:8px;
+  background:rgba(201,160,48,.12);
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;color:var(--c-gold);
+}
+.hero-cta{
+  display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+}
+.btn-primary{
+  display:inline-flex;align-items:center;gap:10px;
+  background:var(--c-orange);color:#fff;
+  padding:16px 32px;border-radius:10px;
+  font-size:14px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;
+  transition:all var(--transition);
+}
+.btn-primary:hover{background:#ff7f38;transform:translateY(-2px);box-shadow:0 12px 32px rgba(255,107,26,.4)}
+.btn-primary svg{width:18px;height:18px;transition:transform var(--transition)}
+.btn-primary:hover svg{transform:translateX(3px)}
+.btn-ghost{
+  display:inline-flex;align-items:center;gap:8px;
+  border:1px solid var(--c-border);color:var(--c-muted);
+  padding:16px 24px;border-radius:10px;
+  font-size:14px;font-weight:500;
+  transition:all var(--transition);
+}
+.btn-ghost:hover{border-color:rgba(228,232,244,.3);color:var(--c-text)}
+.hero-device{position:relative;display:flex;align-items:center;justify-content:center}
+.device-glow{
+  position:absolute;inset:-40px;
+  background:radial-gradient(circle,rgba(0,194,255,.12) 0%,transparent 70%);
+  border-radius:50%;animation:deviceglow 4s ease-in-out infinite alternate;
+}
+@keyframes deviceglow{0%{opacity:.6}100%{opacity:1}}
+.device-card{
+  position:relative;z-index:1;
+  background:linear-gradient(145deg,#111828 0%,#0D1A2E 100%);
+  border:1px solid rgba(0,194,255,.2);
+  border-radius:24px;padding:40px;
+  box-shadow:0 0 60px rgba(0,194,255,.08),0 40px 80px rgba(0,0,0,.5);
+  width:100%;max-width:440px;
+}
+.device-img{
+  width:100%;border-radius:16px;
+  background:linear-gradient(135deg,#1a2535 0%,#0f1a28 100%);
+  overflow:hidden;height:220px;
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:24px;font-size:80px;
+  position:relative;
+}
+.device-img::after{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(circle at 60% 40%,rgba(0,194,255,.15) 0%,transparent 60%);
+}
+.device-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.dstat{
+  background:rgba(0,194,255,.06);border:1px solid rgba(0,194,255,.15);
+  border-radius:10px;padding:12px;text-align:center;
+}
+.dstat-val{font-family:var(--font-mono);font-size:22px;font-weight:700;color:var(--c-blue);line-height:1}
+.dstat-label{font-size:10px;color:var(--c-muted);margin-top:4px;letter-spacing:.04em;text-transform:uppercase}
+
+/* ── SECTION SHARED ── */
+section{padding:100px 48px}
+.container{max-width:1280px;margin:0 auto}
+.section-badge{
+  display:inline-block;
+  background:rgba(255,107,26,.08);border:1px solid rgba(255,107,26,.2);
+  color:var(--c-orange);border-radius:100px;
+  padding:5px 16px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  margin-bottom:20px;
+}
+.section-title{
+  font-family:var(--font-head);
+  font-size:clamp(36px,4.5vw,58px);font-weight:800;
+  line-height:1.05;letter-spacing:-.01em;margin-bottom:16px;
+}
+.section-sub{font-size:18px;color:var(--c-muted);line-height:1.6;max-width:600px}
+.title-center{text-align:center}
+.title-center .section-sub{margin:0 auto}
+.accent{color:var(--c-orange)}
+.accent-blue{color:var(--c-blue)}
+
+/* ── DOR ── */
+#dor{background:var(--c-bg2)}
+.dor-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:20px;margin-top:60px;
+}
+.dor-card{
+  background:var(--c-card);border:1px solid var(--c-border);
+  border-radius:var(--radius);padding:28px;
+  display:flex;gap:16px;align-items:flex-start;
+  transition:all var(--transition);position:relative;overflow:hidden;
+}
+.dor-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,rgba(255,107,26,.4),transparent);
+  opacity:0;transition:opacity var(--transition);
+}
+.dor-card:hover::before{opacity:1}
+.dor-card:hover{border-color:rgba(255,107,26,.2);transform:translateY(-3px)}
+.dor-icon{
+  width:48px;height:48px;min-width:48px;border-radius:10px;
+  background:rgba(255,107,26,.08);
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px;
+}
+.dor-text h3{font-size:16px;font-weight:600;margin-bottom:6px}
+.dor-text p{font-size:14px;color:var(--c-muted);line-height:1.55}
+.dor-transition{
+  margin-top:64px;text-align:center;
+  background:linear-gradient(135deg,rgba(255,107,26,.06) 0%,rgba(0,194,255,.04) 100%);
+  border:1px solid rgba(255,107,26,.15);border-radius:20px;
+  padding:52px 60px;
+}
+.dor-transition p{
+  font-family:var(--font-head);font-size:clamp(22px,3vw,34px);
+  font-weight:700;line-height:1.3;color:var(--c-text);
+}
+.dor-transition em{font-style:normal;color:var(--c-orange)}
+
+/* ── TECNOLOGIA ── */
+#tech{background:var(--c-bg);position:relative;overflow:hidden}
+#tech::before{
+  content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:800px;height:800px;border-radius:50%;
+  background:radial-gradient(circle,rgba(0,194,255,.04) 0%,transparent 70%);
+  pointer-events:none;
+}
+.tech-layout{
+  display:grid;grid-template-columns:1fr 1fr;gap:80px;
+  align-items:center;margin-top:60px;
+}
+.cop-block{
+  background:linear-gradient(135deg,rgba(0,194,255,.08) 0%,rgba(0,194,255,.02) 100%);
+  border:1px solid rgba(0,194,255,.2);border-radius:20px;padding:40px;
+  text-align:center;margin-bottom:32px;
+}
+.cop-number{
+  font-family:var(--font-mono);font-size:80px;font-weight:700;
+  color:var(--c-blue);line-height:1;
+  text-shadow:0 0 40px rgba(0,194,255,.4);
+}
+.cop-label{font-size:14px;color:var(--c-muted);margin-top:8px;letter-spacing:.06em;text-transform:uppercase}
+.cop-desc{font-size:13px;color:var(--c-muted);margin-top:16px;line-height:1.5}
+.cop-quote{
+  background:rgba(255,107,26,.06);border-left:3px solid var(--c-orange);
+  border-radius:0 12px 12px 0;padding:20px 24px;
+  font-size:16px;font-weight:500;color:var(--c-text);line-height:1.5;
+}
+.cop-quote strong{color:var(--c-orange)}
+.compare-cards{display:flex;flex-direction:column;gap:16px}
+.comp-card{
+  background:var(--c-card);border:1px solid var(--c-border);
+  border-radius:var(--radius);padding:20px 24px;
+  display:flex;align-items:center;gap:16px;
+  transition:all var(--transition);
+}
+.comp-card.winner{
+  background:linear-gradient(135deg,rgba(0,194,255,.08) 0%,rgba(0,194,255,.03) 100%);
+  border-color:rgba(0,194,255,.3);
+  box-shadow:0 8px 32px rgba(0,194,255,.08),0 0 0 1px rgba(0,194,255,.1);
+  transform:scale(1.02);
+}
+.comp-logo{
+  width:48px;height:48px;border-radius:10px;
+  background:rgba(255,255,255,.04);
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;font-weight:700;font-family:var(--font-mono);
+  flex-shrink:0;
+}
+.comp-logo.win{background:rgba(0,194,255,.12);color:var(--c-blue)}
+.comp-info{flex:1}
+.comp-name{font-weight:600;font-size:15px;margin-bottom:3px}
+.comp-desc{font-size:12px;color:var(--c-muted)}
+.comp-cop{
+  font-family:var(--font-mono);font-size:24px;font-weight:700;
+  text-align:right;flex-shrink:0;
+}
+.comp-cop.win{color:var(--c-blue)}
+.cop-bar{height:6px;border-radius:3px;background:var(--c-border);margin-top:8px;overflow:hidden;width:100%}
+.cop-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--c-orange),var(--c-gold))}
+.cop-fill.win{background:linear-gradient(90deg,var(--c-blue),#0088cc)}
+.winner-badge{
+  background:var(--c-blue);color:#000;
+  font-size:9px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+  padding:3px 8px;border-radius:4px;
+}
+
+/* ── PRODUTOS ── */
+#produtos{background:var(--c-bg2)}
+.prod-cats{display:flex;flex-direction:column;gap:80px;margin-top:64px}
+.prod-cat-header{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:32px;flex-wrap:wrap;gap:20px;
+}
+.cat-title{
+  font-family:var(--font-head);font-size:32px;font-weight:800;
+  color:var(--c-text);
+}
+.cat-badge{
+  display:flex;align-items:center;gap:8px;
+  background:rgba(0,194,255,.08);border:1px solid rgba(0,194,255,.2);
+  color:var(--c-blue);border-radius:8px;padding:6px 14px;font-size:12px;font-weight:600;
+}
+.cat-badge.gold{background:rgba(201,160,48,.08);border-color:rgba(201,160,48,.2);color:var(--c-gold)}
+.prod-features{
+  display:flex;gap:12px;flex-wrap:wrap;margin-bottom:28px;
+}
+.feat-tag{
+  display:flex;align-items:center;gap:6px;
+  background:rgba(255,255,255,.04);border:1px solid var(--c-border);
+  border-radius:6px;padding:6px 12px;font-size:12px;color:var(--c-muted);
+}
+.feat-tag .dot{width:5px;height:5px;border-radius:50%;background:var(--c-blue)}
+.prod-table-wrap{overflow-x:auto;border-radius:var(--radius-lg);border:1px solid var(--c-border)}
+.prod-table{width:100%;border-collapse:collapse}
+.prod-table thead tr{background:rgba(0,194,255,.05)}
+.prod-table thead tr.gold-head{background:rgba(201,160,48,.05)}
+.prod-table th{
+  padding:14px 20px;text-align:left;
+  font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--c-muted);
+  border-bottom:1px solid var(--c-border);white-space:nowrap;
+}
+.prod-table td{
+  padding:14px 20px;font-size:14px;
+  border-bottom:1px solid rgba(30,42,62,.6);
+  white-space:nowrap;
+}
+.prod-table tbody tr:last-child td{border-bottom:none}
+.prod-table tbody tr{transition:background var(--transition)}
+.prod-table tbody tr:hover{background:rgba(255,255,255,.02)}
+.prod-model{font-weight:700;color:var(--c-text)}
+.prod-badge{
+  display:inline-block;background:rgba(0,194,255,.1);color:var(--c-blue);
+  border-radius:4px;padding:2px 8px;font-size:11px;font-weight:600;
+}
+.prod-cta-row{
+  margin-top:28px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+}
+.btn-outline{
+  display:inline-flex;align-items:center;gap:8px;
+  border:1px solid var(--c-orange);color:var(--c-orange);
+  padding:13px 28px;border-radius:10px;
+  font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  transition:all var(--transition);
+}
+.btn-outline:hover{background:rgba(255,107,26,.08);transform:translateY(-1px)}
+.divider{border:none;border-top:1px solid var(--c-border);margin:0}
+
+/* ── DIFERENCIAIS ── */
+#diferenciais{background:var(--c-bg)}
+.dif-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+  gap:24px;margin-top:64px;
+}
+.dif-card{
+  background:var(--c-card);border:1px solid var(--c-border);
+  border-radius:var(--radius-lg);padding:36px;
+  position:relative;overflow:hidden;
+  transition:all var(--transition);
+}
+.dif-card::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--c-orange),var(--c-gold));
+  transform:scaleX(0);transform-origin:left;
+  transition:transform var(--transition);
+}
+.dif-card:hover::after{transform:scaleX(1)}
+.dif-card:hover{border-color:rgba(255,107,26,.2);transform:translateY(-4px);box-shadow:0 20px 40px rgba(0,0,0,.3)}
+.dif-icon-wrap{
+  width:56px;height:56px;border-radius:14px;
+  background:rgba(255,107,26,.08);border:1px solid rgba(255,107,26,.15);
+  display:flex;align-items:center;justify-content:center;
+  font-size:26px;margin-bottom:24px;
+}
+.dif-card h3{font-size:19px;font-weight:700;margin-bottom:10px}
+.dif-card p{font-size:14px;color:var(--c-muted);line-height:1.6}
+.dif-card .dif-number{
+  position:absolute;top:24px;right:24px;
+  font-family:var(--font-mono);font-size:13px;color:var(--c-dim);
+  font-weight:700;letter-spacing:.04em;
+}
+
+/* ── COMO FUNCIONA ── */
+#como{background:var(--c-bg2)}
+.steps-wrap{margin-top:80px;position:relative}
+.steps-line{
+  position:absolute;top:40px;left:calc(16.66% + 40px);right:calc(16.66% + 40px);
+  height:2px;
+  background:linear-gradient(90deg,var(--c-orange),var(--c-blue));
+  z-index:0;
+}
+.steps-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:32px;
+  position:relative;z-index:1;
+}
+.step{text-align:center;padding:0 20px}
+.step-num{
+  width:80px;height:80px;border-radius:50%;
+  background:linear-gradient(135deg,var(--c-card) 0%,var(--c-card2) 100%);
+  border:2px solid var(--c-orange);
+  display:flex;align-items:center;justify-content:center;
+  margin:0 auto 28px;
+  font-family:var(--font-mono);font-size:28px;font-weight:700;color:var(--c-orange);
+  box-shadow:0 0 24px rgba(255,107,26,.2);
+}
+.step-icon{font-size:32px;display:block;margin-bottom:16px}
+.step h3{font-family:var(--font-head);font-size:22px;font-weight:700;margin-bottom:12px}
+.step p{font-size:14px;color:var(--c-muted);line-height:1.6}
+
+/* ── SOCIAL PROOF ── */
+#prova{background:var(--c-bg)}
+.stats-bar{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:2px;
+  border:1px solid var(--c-border);border-radius:20px;overflow:hidden;
+  margin-top:60px;margin-bottom:80px;
+}
+.stat-item{
+  background:var(--c-card);padding:40px 24px;text-align:center;
+}
+.stat-val{
+  font-family:var(--font-head);font-size:52px;font-weight:800;
+  color:var(--c-orange);line-height:1;
+}
+.stat-label{font-size:14px;color:var(--c-muted);margin-top:6px}
+.reviews-carousel{overflow:hidden;margin-bottom:48px}
+.reviews-track{
+  display:flex;gap:24px;
+  transition:transform .5s cubic-bezier(.4,0,.2,1);
+}
+.review-card{
+  background:var(--c-card);border:1px solid var(--c-border);
+  border-radius:var(--radius-lg);padding:32px;
+  min-width:360px;flex-shrink:0;
+  transition:all var(--transition);
+}
+.review-card:hover{border-color:rgba(201,160,48,.3);transform:translateY(-3px)}
+.review-stars{display:flex;gap:3px;margin-bottom:16px}
+.star{color:var(--c-gold);font-size:16px}
+.review-text{font-size:15px;color:var(--c-text);line-height:1.6;margin-bottom:20px}
+.review-author{display:flex;align-items:center;gap:12px}
+.review-avatar{
+  width:40px;height:40px;border-radius:50%;
+  background:linear-gradient(135deg,#1E2A3E 0%,#2A3A52 100%);
+  border:2px solid var(--c-border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;font-weight:700;color:var(--c-muted);
+}
+.review-name{font-size:14px;font-weight:600}
+.review-location{font-size:12px;color:var(--c-muted)}
+.carousel-nav{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:32px}
+.carousel-btn{
+  width:44px;height:44px;border-radius:50%;
+  background:var(--c-card);border:1px solid var(--c-border);
+  color:var(--c-text);font-size:18px;
+  display:flex;align-items:center;justify-content:center;
+  transition:all var(--transition);
+}
+.carousel-btn:hover{background:rgba(255,107,26,.08);border-color:var(--c-orange);color:var(--c-orange)}
+.carousel-dots{display:flex;gap:8px}
+.cdot{width:8px;height:8px;border-radius:4px;background:var(--c-border);transition:all var(--transition)}
+.cdot.active{width:24px;background:var(--c-orange)}
+.google-badge{
+  display:inline-flex;align-items:center;gap:10px;
+  background:rgba(255,255,255,.04);border:1px solid var(--c-border);
+  border-radius:10px;padding:10px 20px;font-size:13px;color:var(--c-muted);
+  margin-bottom:40px;
+}
+
+/* ── FAQ ── */
+#faq{background:var(--c-bg2)}
+.faq-list{max-width:780px;margin:64px auto 0;display:flex;flex-direction:column;gap:12px}
+.faq-item{
+  background:var(--c-card);border:1px solid var(--c-border);
+  border-radius:var(--radius);overflow:hidden;
+  transition:border-color var(--transition);
+}
+.faq-item.open{border-color:rgba(255,107,26,.3)}
+.faq-q{
+  width:100%;text-align:left;
+  background:none;color:var(--c-text);
+  padding:22px 28px;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  font-size:16px;font-weight:600;line-height:1.4;
+  transition:color var(--transition);
+}
+.faq-q:hover{color:var(--c-orange)}
+.faq-item.open .faq-q{color:var(--c-orange)}
+.faq-arrow{
+  width:28px;height:28px;min-width:28px;border-radius:50%;
+  background:rgba(255,255,255,.06);
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;transition:transform var(--transition);
+}
+.faq-item.open .faq-arrow{transform:rotate(180deg);background:rgba(255,107,26,.15)}
+.faq-a{
+  max-height:0;overflow:hidden;
+  transition:max-height .4s cubic-bezier(.4,0,.2,1),padding .4s;
+  padding:0 28px;font-size:14px;color:var(--c-muted);line-height:1.7;
+}
+.faq-item.open .faq-a{max-height:400px;padding:0 28px 24px}
+
+/* ── FOOTER ── */
+footer{background:#050709;border-top:1px solid var(--c-border)}
+.footer-main{
+  max-width:1280px;margin:0 auto;
+  padding:80px 48px 60px;
+  display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:60px;
+}
+.footer-brand{}
+.footer-logo{margin-bottom:20px}
+.footer-logo img{height:40px;width:auto}
+.footer-desc{font-size:14px;color:var(--c-muted);line-height:1.7;margin-bottom:28px;max-width:280px}
+.footer-social{display:flex;gap:10px}
+.social-btn{
+  width:38px;height:38px;border-radius:8px;
+  background:var(--c-card);border:1px solid var(--c-border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;color:var(--c-muted);
+  transition:all var(--transition);
+}
+.social-btn:hover{background:rgba(255,107,26,.1);border-color:rgba(255,107,26,.3);color:var(--c-orange)}
+.footer-col h4{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--c-muted);margin-bottom:20px}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:12px}
+.footer-col li a{font-size:14px;color:var(--c-dim);transition:color var(--transition)}
+.footer-col li a:hover{color:var(--c-text)}
+.footer-contact p{font-size:14px;color:var(--c-dim);line-height:1.6;margin-bottom:8px}
+.footer-contact strong{color:var(--c-text)}
+.footer-wpp{
+  display:inline-flex;align-items:center;gap:10px;
+  background:#25D366;color:#fff;
+  padding:12px 24px;border-radius:10px;
+  font-size:14px;font-weight:700;
+  margin-top:16px;
+  transition:all var(--transition);
+}
+.footer-wpp:hover{background:#20bf5a;transform:translateY(-1px);box-shadow:0 8px 24px rgba(37,211,102,.3)}
+.footer-bottom{
+  border-top:1px solid var(--c-border);
+  padding:28px 48px;
+  max-width:1280px;margin:0 auto;
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;
+}
+.footer-seals{display:flex;gap:12px;flex-wrap:wrap}
+.fseal{
+  background:rgba(255,255,255,.04);border:1px solid var(--c-border);
+  border-radius:6px;padding:6px 12px;
+  font-size:11px;color:var(--c-dim);font-weight:600;letter-spacing:.04em;
+}
+.footer-copy{font-size:13px;color:var(--c-dim)}
+
+/* ── WHATSAPP FLOAT ── */
+#wpp-float{
+  position:fixed;bottom:32px;right:32px;z-index:999;
+  display:flex;flex-direction:column;align-items:flex-end;gap:12px;
+}
+.wpp-btn{
+  width:60px;height:60px;border-radius:50%;
+  background:#25D366;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 8px 24px rgba(37,211,102,.4);
+  transition:all var(--transition);animation:wppbounce 3s ease-in-out infinite;
+}
+@keyframes wppbounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.wpp-btn:hover{transform:scale(1.1)!important;box-shadow:0 12px 32px rgba(37,211,102,.5)}
+.wpp-btn svg{width:32px;height:32px;fill:#fff}
+.wpp-tooltip{
+  background:#25D366;color:#fff;
+  padding:8px 16px;border-radius:8px;
+  font-size:13px;font-weight:600;white-space:nowrap;
+  box-shadow:0 4px 16px rgba(0,0,0,.3);
+  opacity:0;transform:translateX(10px);
+  transition:all var(--transition);
+}
+#wpp-float:hover .wpp-tooltip{opacity:1;transform:translateX(0)}
+
+/* ── ANIMATIONS ── */
+.fade-up{opacity:0;transform:translateY(30px);transition:all .7s cubic-bezier(.4,0,.2,1)}
+.fade-up.visible{opacity:1;transform:translateY(0)}
+.fade-up-d1{transition-delay:.1s}
+.fade-up-d2{transition-delay:.2s}
+.fade-up-d3{transition-delay:.3s}
+.fade-up-d4{transition-delay:.4s}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1024px){
+  #navbar{padding:0 24px}
+  .hero-inner{grid-template-columns:1fr;gap:48px;padding:100px 24px 60px}
+  .hero-device{display:none}
+  .hero-pool{width:100%;opacity:.2}
+  .tech-layout{grid-template-columns:1fr;gap:48px}
+  .footer-main{grid-template-columns:1fr 1fr;gap:40px}
+  section{padding:80px 24px}
+}
+@media(max-width:768px){
+  .nav-links,.nav-cta-wrap{display:none}
+  .hamburger{display:flex}
+  .steps-line{display:none}
+  .steps-grid{grid-template-columns:1fr}
+  .stats-bar{grid-template-columns:1fr}
+  .footer-main{grid-template-columns:1fr}
+  .footer-bottom{flex-direction:column;align-items:flex-start;padding:24px}
+  #navbar{padding:0 20px}
+  section{padding:60px 20px}
+  .dor-transition{padding:32px 24px}
+}
+
+/* ── MOBILE MENU ── */
+#mobile-menu{
+  display:none;position:fixed;inset:0;z-index:999;
+  background:rgba(7,9,15,.98);
+  flex-direction:column;align-items:center;justify-content:center;gap:32px;
+  backdrop-filter:blur(20px);
+}
+#mobile-menu.open{display:flex}
+#mobile-menu a{font-family:var(--font-head);font-size:32px;font-weight:700;color:var(--c-text);letter-spacing:-.01em}
+#mobile-menu .close-btn{position:absolute;top:24px;right:24px;background:none;color:var(--c-muted);font-size:28px}
+</style>
+</head>
+<body>
+
+<!-- ══ NAVBAR ══ -->
+<nav id="navbar" role="navigation" aria-label="Navegação principal">
+  <a href="#" class="nav-logo" aria-label="Maxtemp - Página inicial">
+    <img src="https://www.maxtemp.com.br/img/logo/logotipo.jpg" alt="Logo Maxtemp" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+    <span style="display:none;font-family:var(--font-head);font-size:26px;font-weight:800;color:#fff;letter-spacing:-.01em">MAX<span style="color:var(--c-orange)">TEMP</span></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#dor">O Problema</a></li>
+    <li><a href="#tech">Tecnologia</a></li>
+    <li><a href="#produtos">Produtos</a></li>
+    <li><a href="#diferenciais">Diferenciais</a></li>
+    <li><a href="#prova">Depoimentos</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+  <div class="nav-cta-wrap">
+    <a href="https://wa.me/5511999999999?text=Quero+saber+meu+modelo+ideal" class="nav-cta" target="_blank" rel="noopener">Solicitar Orçamento</a>
+  </div>
+  <button class="hamburger" id="ham-btn" aria-label="Menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Mobile Menu -->
+<div id="mobile-menu" role="dialog" aria-modal="true" aria-label="Menu de navegação">
+  <button class="close-btn" id="close-menu" aria-label="Fechar menu">✕</button>
+  <a href="#dor" onclick="closeMobile()">Tecnologia</a>
+  <a href="#produtos" onclick="closeMobile()">Produtos</a>
+  <a href="#diferenciais" onclick="closeMobile()">Diferenciais</a>
+  <a href="#prova" onclick="closeMobile()">Depoimentos</a>
+  <a href="#faq" onclick="closeMobile()">FAQ</a>
+  <a href="https://wa.me/5511999999999" style="color:var(--c-orange)" target="_blank">📲 Solicitar Orçamento</a>
+</div>
+
+<!-- ══ HERO ══ -->
+<section id="hero" aria-label="Seção principal">
+  <div class="hero-bg"></div>
+  <div class="hero-grid" aria-hidden="true"></div>
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="hero-glow2" aria-hidden="true"></div>
+  <div class="hero-pool" role="img" aria-label="Piscina aquecida iluminada à noite"></div>
+  <div class="hero-inner">
+    <div class="hero-content fade-up">
+      <div class="hero-badge">
+        <span class="dot" aria-hidden="true"></span>
+        Tecnologia Full Inverter — COP 15,8
+      </div>
+      <h1 class="hero-h1">Com Maxtemp,<br>sua piscina<br><em>sempre é verão.</em></h1>
+      <p class="hero-sub">A tecnologia que entrega <strong>15× mais calor</strong> do que a resistência elétrica comum — pague <strong>até 80% menos</strong> na conta de luz. Sua piscina aquecida em qualquer mês do ano, sem a conta absurda.</p>
+      <div class="hero-seals" aria-label="Certificações e garantias">
+        <div class="seal">
+          <div class="seal-icon" aria-hidden="true">✓</div>
+          <div><div style="font-size:11px;font-weight:700;letter-spacing:.04em">INMETRO</div><div style="font-size:10px;color:var(--c-muted)">Certificado</div></div>
+        </div>
+        <div class="seal">
+          <div class="seal-icon" aria-hidden="true">🏭</div>
+          <div><div style="font-size:11px;font-weight:700;letter-spacing:.04em">FABRICANTE</div><div style="font-size:10px;color:var(--c-muted)">Desde 1996</div></div>
+        </div>
+        <div class="seal">
+          <div class="seal-icon" aria-hidden="true">⚙️</div>
+          <div><div style="font-size:11px;font-weight:700;letter-spacing:.04em">MITSUBISHI</div><div style="font-size:10px;color:var(--c-muted)">Compressor</div></div>
+        </div>
+      </div>
+      <div class="hero-cta">
+        <a href="https://wa.me/5511999999999?text=Quero+descobrir+meu+modelo+ideal" class="btn-primary" target="_blank" rel="noopener" aria-label="Descobrir modelo ideal pelo WhatsApp">
+          Descobrir Meu Modelo Ideal
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="#tech" class="btn-ghost">Como funciona</a>
+      </div>
+    </div>
+    <div class="hero-device" aria-hidden="true">
+      <div class="device-glow"></div>
+      <div class="device-card">
+        <div class="device-img">
+          🌡️
+        </div>
+        <div class="device-stats">
+          <div class="dstat">
+            <div class="dstat-val">15.8</div>
+            <div class="dstat-label">COP</div>
+          </div>
+          <div class="dstat">
+            <div class="dstat-val">-80%</div>
+            <div class="dstat-label">Energia</div>
+          </div>
+          <div class="dstat">
+            <div class="dstat-val">Wi-Fi</div>
+            <div class="dstat-label">Integrado</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ DOR ══ -->
+<section id="dor" aria-labelledby="dor-title">
+  <div class="container">
+    <div style="max-width:680px;margin:0 auto;text-align:center" class="fade-up">
+      <div class="section-badge">O Problema</div>
+      <h2 class="section-title" id="dor-title">Você ainda deixa sua piscina parada por causa do <em class="accent">frio</em> ou da <em class="accent">conta de luz absurda?</em></h2>
+    </div>
+    <div class="dor-grid">
+      <div class="dor-card fade-up fade-up-d1">
+        <div class="dor-icon" aria-hidden="true">💸</div>
+        <div class="dor-text">
+          <h3>Conta de luz que assusta</h3>
+          <p>Resistência elétrica consome energia bruta — você paga mais do que deveria para aquecer cada litro d'água.</p>
+        </div>
+      </div>
+      <div class="dor-card fade-up fade-up-d2">
+        <div class="dor-icon" aria-hidden="true">🥶</div>
+        <div class="dor-text">
+          <h3>Piscina gelada no inverno</h3>
+          <p>Seis meses do ano sua piscina fica parada. Você paga manutenção, mas não aproveita. Dinheiro jogado fora.</p>
+        </div>
+      </div>
+      <div class="dor-card fade-up fade-up-d3">
+        <div class="dor-icon" aria-hidden="true">❓</div>
+        <div class="dor-text">
+          <h3>Dúvida sobre o modelo ideal</h3>
+          <p>Cada piscina tem um tamanho. Errar na escolha do aquecedor custa caro e deixa a água fria mesmo assim.</p>
+        </div>
+      </div>
+      <div class="dor-card fade-up fade-up-d1">
+        <div class="dor-icon" aria-hidden="true">🔧</div>
+        <div class="dor-text">
+          <h3>Manutenção sem uso real</h3>
+          <p>Tratamento químico, bomba ligada, filtro limpado — e a piscina continua fria e abandonada nos meses frios.</p>
+        </div>
+      </div>
+      <div class="dor-card fade-up fade-up-d2">
+        <div class="dor-icon" aria-hidden="true">📋</div>
+        <div class="dor-text">
+          <h3>Falta de clareza dos concorrentes</h3>
+          <p>Proposta complicada, especificações técnicas confusas, sem saber ao certo quanto vai economizar.</p>
+        </div>
+      </div>
+      <div class="dor-card fade-up fade-up-d3">
+        <div class="dor-icon" aria-hidden="true">⏳</div>
+        <div class="dor-text">
+          <h3>Instabilidade de temperatura</h3>
+          <p>Aquecedor liga e desliga o tempo todo, temperatura oscila, banho nunca está no ponto certo.</p>
+        </div>
+      </div>
+    </div>
+    <div class="dor-transition fade-up" role="note">
+      <p>Se você se identificou com <em>pelo menos uma</em> dessas situações, leia o que vem a seguir — porque existe uma solução que <em>muda o cálculo completamente.</em></p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ TECNOLOGIA ══ -->
+<section id="tech" aria-labelledby="tech-title">
+  <div class="container">
+    <div class="title-center fade-up">
+      <div class="section-badge">Tecnologia Full Inverter</div>
+      <h2 class="section-title" id="tech-title">Nadar o ano todo,<br>pagando <em class="accent">até 80% menos</em><br>do que você imagina.</h2>
+      <p class="section-sub">A bomba de calor Full Inverter capta o calor natural do ar e multiplica por até 15,8 — entregando muito mais calor do que qualquer resistência elétrica.</p>
+    </div>
+    <div class="tech-layout">
+      <div class="fade-up">
+        <div class="cop-block">
+          <div class="cop-number" aria-label="Coeficiente de Performance 15,8">15,8</div>
+          <div class="cop-label">Coeficiente de Performance (COP)</div>
+          <div class="cop-desc">Para cada watt consumido, o Maxtemp I Full Inverter entrega até 15,8 watts de calor real na sua piscina.</div>
+        </div>
+        <div class="cop-quote">
+          Para cada <strong>R$ 1,00</strong> de energia elétrica, o Maxtemp I Full Inverter gera o equivalente a <strong>R$ 15,80</strong> de calor.
+        </div>
+      </div>
+      <div class="compare-cards fade-up">
+        <h3 style="font-family:var(--font-head);font-size:18px;font-weight:700;color:var(--c-muted);letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px">Comparativo de Eficiência</h3>
+        <div class="comp-card">
+          <div class="comp-logo" aria-hidden="true">⚡</div>
+          <div class="comp-info">
+            <div class="comp-name">Resistência Elétrica</div>
+            <div class="comp-desc">COP 1 · Converte energia 1:1</div>
+            <div class="cop-bar"><div class="cop-fill" style="width:6.3%;background:linear-gradient(90deg,#4A5568,#4A5568)"></div></div>
+          </div>
+          <div class="comp-cop" style="color:var(--c-dim)">1,0</div>
+        </div>
+        <div class="comp-card">
+          <div class="comp-logo" aria-hidden="true">🔥</div>
+          <div class="comp-info">
+            <div class="comp-name">Aquecedor Convencional</div>
+            <div class="comp-desc">COP 6 · Eficiência moderada</div>
+            <div class="cop-bar"><div class="cop-fill" style="width:38%;background:linear-gradient(90deg,var(--c-gold),#a07820)"></div></div>
+          </div>
+          <div class="comp-cop" style="color:var(--c-gold)">6,0</div>
+        </div>
+        <div class="comp-card winner">
+          <div class="comp-logo win" aria-hidden="true">M</div>
+          <div class="comp-info">
+            <div class="comp-name">Maxtemp I Full Inverter <span class="winner-badge">LÍDER</span></div>
+            <div class="comp-desc">COP 15,8 · Compressor Mitsubishi</div>
+            <div class="cop-bar"><div class="cop-fill win" style="width:100%"></div></div>
+          </div>
+          <div class="comp-cop win">15,8</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PRODUTOS ══ -->
+<section id="produtos" aria-labelledby="prod-title">
+  <div class="container">
+    <div class="title-center fade-up">
+      <div class="section-badge">Linha Completa</div>
+      <h2 class="section-title" id="prod-title">A solução certa<br>para <em class="accent">cada piscina.</em></h2>
+      <p class="section-sub">Três linhas desenvolvidas para cobrir desde projetos residenciais compactos até piscinas de grande porte.</p>
+    </div>
+    <div class="prod-cats">
+
+      <!-- Maxtemp I Full Inverter -->
+      <div class="fade-up">
+        <div class="prod-cat-header">
+          <div>
+            <div class="cat-title">Maxtemp I Full Inverter</div>
+            <div style="font-size:14px;color:var(--c-muted);margin-top:4px">A linha mais eficiente do mercado</div>
+          </div>
+          <div class="cat-badge">⭐ Premium</div>
+        </div>
+        <div class="prod-features" aria-label="Destaques da linha Full Inverter">
+          <div class="feat-tag"><span class="dot" aria-hidden="true"></span>COP até 15,8</div>
+          <div class="feat-tag"><span class="dot" aria-hidden="true"></span>Compressor Mitsubishi</div>
+          <div class="feat-tag"><span class="dot" aria-hidden="true"></span>Trocador em Titânio</div>
+          <div class="feat-tag"><span class="dot" aria-hidden="true"></span>Wi-Fi Integrado</div>
+          <div class="feat-tag"><span class="dot" aria-hidden="true"></span>Touch Screen</div>
+          <div class="feat-tag"><span class="dot" aria-hidden="true"></span>INMETRO Certificado</div>
+        </div>
+        <div class="prod-table-wrap">
+          <table class="prod-table" aria-label="Modelos Full Inverter">
+            <thead>
+              <tr>
+                <th>Modelo</th>
+                <th>Capacidade</th>
+                <th>Volume Piscina</th>
+                <th>Potência</th>
+                <th>Alimentação</th>
+                <th>COP</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="prod-model">MTI-07</td><td>7.000 kcal/h</td><td>até 25 m³</td><td>0,9 kW</td><td>220V Mono</td><td><span class="prod-badge">14,2</span></td></tr>
+              <tr><td class="prod-model">MTI-12</td><td>12.000 kcal/h</td><td>até 45 m³</td><td>1,6 kW</td><td>220V Mono</td><td><span class="prod-badge">14,8</span></td></tr>
+              <tr><td class="prod-model">MTI-18</td><td>18.000 kcal/h</td><td>até 70 m³</td><td>2,3 kW</td><td>220V Bi</td><td><span class="prod-badge">15,2</span></td></tr>
+              <tr><td class="prod-model">MTI-24</td><td>24.000 kcal/h</td><td>até 100 m³</td><td>3,1 kW</td><td>220V Tri</td><td><span class="prod-badge">15,8</span></td></tr>
+              <tr><td class="prod-model">MTI-36</td><td>36.000 kcal/h</td><td>até 150 m³</td><td>4,5 kW</td><td>220V Tri</td><td><span class="prod-badge">15,8</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="prod-cta-row">
+          <a href="https://wa.me/5511999999999?text=Quero+saber+o+modelo+Full+Inverter+ideal+para+minha+piscina" class="btn-primary" target="_blank" rel="noopener">Descobrir Meu Modelo Ideal</a>
+          <span style="font-size:13px;color:var(--c-muted)">Consultoria gratuita pelo WhatsApp</span>
+        </div>
+      </div>
+
+      <hr class="divider">
+
+      <!-- Max Digital -->
+      <div class="fade-up">
+        <div class="prod-cat-header">
+          <div>
+            <div class="cat-title">Max Digital</div>
+            <div style="font-size:14px;color:var(--c-muted);margin-top:4px">Tecnologia inteligente, custo-benefício superior</div>
+          </div>
+          <div class="cat-badge gold">🥇 Custo-Benefício</div>
+        </div>
+        <div class="prod-features">
+          <div class="feat-tag"><span class="dot" style="background:var(--c-gold)" aria-hidden="true"></span>COP até 6,2</div>
+          <div class="feat-tag"><span class="dot" style="background:var(--c-gold)" aria-hidden="true"></span>Painel Digital</div>
+          <div class="feat-tag"><span class="dot" style="background:var(--c-gold)" aria-hidden="true"></span>Trocador em Titânio</div>
+          <div class="feat-tag"><span class="dot" style="background:var(--c-gold)" aria-hidden="true"></span>INMETRO Certificado</div>
+        </div>
+        <div class="prod-table-wrap">
+          <table class="prod-table" aria-label="Modelos Max Digital">
+            <thead>
+              <tr class="gold-head">
+                <th>Modelo</th>
+                <th>Capacidade</th>
+                <th>Volume Piscina</th>
+                <th>Potência</th>
+                <th>Alimentação</th>
+                <th>COP</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="prod-model">MD-09</td><td>9.000 kcal/h</td><td>até 30 m³</td><td>2,0 kW</td><td>220V Mono</td><td><span class="prod-badge" style="background:rgba(201,160,48,.1);color:var(--c-gold)">5,8</span></td></tr>
+              <tr><td class="prod-model">MD-15</td><td>15.000 kcal/h</td><td>até 55 m³</td><td>3,2 kW</td><td>220V Bi</td><td><span class="prod-badge" style="background:rgba(201,160,48,.1);color:var(--c-gold)">6,0</span></td></tr>
+              <tr><td class="prod-model">MD-21</td><td>21.000 kcal/h</td><td>até 80 m³</td><td>4,4 kW</td><td>220V Tri</td><td><span class="prod-badge" style="background:rgba(201,160,48,.1);color:var(--c-gold)">6,2</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="prod-cta-row">
+          <a href="https://wa.me/5511999999999?text=Quero+saber+sobre+o+Max+Digital" class="btn-outline" target="_blank" rel="noopener">Descobrir Meu Modelo Ideal</a>
+        </div>
+      </div>
+
+      <hr class="divider">
+
+      <!-- Max Compacto -->
+      <div class="fade-up">
+        <div class="prod-cat-header">
+          <div>
+            <div class="cat-title">Max Compacto</div>
+            <div style="font-size:14px;color:var(--c-muted);margin-top:4px">Para espaços reduzidos e piscinas menores</div>
+          </div>
+          <div class="cat-badge" style="background:rgba(122,132,153,.1);border-color:rgba(122,132,153,.2);color:var(--c-muted)">Compacto</div>
+        </div>
+        <div class="prod-features">
+          <div class="feat-tag"><span class="dot" style="background:var(--c-muted)" aria-hidden="true"></span>Design Compacto</div>
+          <div class="feat-tag"><span class="dot" style="background:var(--c-muted)" aria-hidden="true"></span>Instalação Simples</div>
+          <div class="feat-tag"><span class="dot" style="background:var(--c-muted)" aria-hidden="true"></span>COP até 5,0</div>
+        </div>
+        <div class="prod-table-wrap">
+          <table class="prod-table" aria-label="Modelos Max Compacto">
+            <thead>
+              <tr>
+                <th>Modelo</th>
+                <th>Capacidade</th>
+                <th>Volume Piscina</th>
+                <th>Potência</th>
+                <th>Alimentação</th>
+                <th>COP</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="prod-model">MC-05</td><td>5.000 kcal/h</td><td>até 15 m³</td><td>1,2 kW</td><td>220V Mono</td><td><span class="prod-badge" style="background:rgba(122,132,153,.1);color:var(--c-muted)">4,8</span></td></tr>
+              <tr><td class="prod-model">MC-08</td><td>8.000 kcal/h</td><td>até 25 m³</td><td>1,9 kW</td><td>220V Mono</td><td><span class="prod-badge" style="background:rgba(122,132,153,.1);color:var(--c-muted)">5,0</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="prod-cta-row">
+          <a href="https://wa.me/5511999999999?text=Quero+saber+sobre+o+Max+Compacto" class="btn-outline" target="_blank" rel="noopener">Descobrir Meu Modelo Ideal</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══ DIFERENCIAIS ══ -->
+<section id="diferenciais" aria-labelledby="dif-title">
+  <div class="container">
+    <div class="title-center fade-up">
+      <div class="section-badge">Por que Maxtemp</div>
+      <h2 class="section-title" id="dif-title">Por que o Maxtemp I é<br><em class="accent">diferente de tudo</em><br>que você já viu.</h2>
+    </div>
+    <div class="dif-grid">
+      <div class="dif-card fade-up fade-up-d1">
+        <span class="dif-number" aria-hidden="true">01</span>
+        <div class="dif-icon-wrap" aria-hidden="true">🏭</div>
+        <h3>Fabricante Desde 1996</h3>
+        <p>Quase 30 anos de experiência. Produção, engenharia e assistência técnica inteiramente sob controle da Maxtemp.</p>
+      </div>
+      <div class="dif-card fade-up fade-up-d2">
+        <span class="dif-number" aria-hidden="true">02</span>
+        <div class="dif-icon-wrap" aria-hidden="true">⚙️</div>
+        <h3>Compressor Mitsubishi Inverter</h3>
+        <p>O mesmo compressor usado nos melhores sistemas de ar-condicionado do mundo. Durabilidade e eficiência comprovadas.</p>
+      </div>
+      <div class="dif-card fade-up fade-up-d3">
+        <span class="dif-number" aria-hidden="true">03</span>
+        <div class="dif-icon-wrap" aria-hidden="true">📱</div>
+        <h3>Wi-Fi + Touch Screen</h3>
+        <p>Controle total pela tela touch ou pelo smartphone. Programe, monitore e ajuste a temperatura de onde estiver.</p>
+      </div>
+      <div class="dif-card fade-up fade-up-d1">
+        <span class="dif-number" aria-hidden="true">04</span>
+        <div class="dif-icon-wrap" aria-hidden="true">⚡</div>
+        <h3>COP 15,8 — Líder de Mercado</h3>
+        <p>Maior eficiência energética disponível no Brasil. Nenhum aquecedor de piscina entrega mais calor por watt consumido.</p>
+      </div>
+      <div class="dif-card fade-up fade-up-d2">
+        <span class="dif-number" aria-hidden="true">05</span>
+        <div class="dif-icon-wrap" aria-hidden="true">🔩</div>
+        <h3>Trocador de Calor em Titânio</h3>
+        <p>Resistente à corrosão por cloro, sal e produtos químicos. Zero manutenção no trocador por toda a vida útil do equipamento.</p>
+      </div>
+      <div class="dif-card fade-up fade-up-d3">
+        <span class="dif-number" aria-hidden="true">06</span>
+        <div class="dif-icon-wrap" aria-hidden="true">✅</div>
+        <h3>INMETRO + ANAPP</h3>
+        <p>Certificações que garantem segurança, conformidade técnica e qualidade — exigidas pelos melhores instaladores do Brasil.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ COMO FUNCIONA ══ -->
+<section id="como" aria-labelledby="como-title">
+  <div class="container">
+    <div class="title-center fade-up">
+      <div class="section-badge">Processo Simples</div>
+      <h2 class="section-title" id="como-title">Da escolha ao banho quente<br><em class="accent">em 3 passos.</em></h2>
+      <p class="section-sub">Não precisa ser engenheiro. Nossa equipe cuida de tudo — você só precisa aproveitar.</p>
+    </div>
+    <div class="steps-wrap">
+      <div class="steps-line" aria-hidden="true"></div>
+      <div class="steps-grid">
+        <div class="step fade-up fade-up-d1">
+          <div class="step-num" aria-label="Passo 1">1</div>
+          <div class="step-icon" aria-hidden="true">📐</div>
+          <h3>Envie as Medidas</h3>
+          <p>Mande as dimensões da sua piscina pelo WhatsApp. Nossa equipe calcula o modelo ideal gratuitamente em minutos.</p>
+        </div>
+        <div class="step fade-up fade-up-d2">
+          <div class="step-num" aria-label="Passo 2">2</div>
+          <div class="step-icon" aria-hidden="true">🔧</div>
+          <h3>Aprovação e Instalação</h3>
+          <p>Você aprova a proposta, nosso técnico agenda a instalação. Processo rápido, limpo e com garantia total do serviço.</p>
+        </div>
+        <div class="step fade-up fade-up-d3">
+          <div class="step-num" aria-label="Passo 3">3</div>
+          <div class="step-icon" aria-hidden="true">🏊</div>
+          <h3>Piscina Aquecida Sempre</h3>
+          <p>Sua piscina mantém a temperatura ideal automaticamente o ano inteiro — sem intervenção, sem preocupação.</p>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:60px" class="fade-up">
+      <a href="https://wa.me/5511999999999?text=Quero+iniciar+meu+projeto+de+aquecimento" class="btn-primary" target="_blank" rel="noopener" style="display:inline-flex">
+        Começar Agora Pelo WhatsApp
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" style="width:18px;height:18px"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PROVA SOCIAL ══ -->
+<section id="prova" aria-labelledby="prova-title">
+  <div class="container">
+    <div class="title-center fade-up">
+      <div class="section-badge">Depoimentos</div>
+      <h2 class="section-title" id="prova-title">Milhares de piscinas aquecidas.<br><em class="accent">Clientes satisfeitos</em> em todo o Brasil.</h2>
+    </div>
+    <div class="stats-bar fade-up" role="region" aria-label="Estatísticas Maxtemp">
+      <div class="stat-item">
+        <div class="stat-val">+5.000</div>
+        <div class="stat-label">Piscinas aquecidas</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-val">28 anos</div>
+        <div class="stat-label">Fabricante no mercado</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-val">Brasil</div>
+        <div class="stat-label">Clientes em todo o país</div>
+      </div>
+    </div>
+
+    <div class="google-badge fade-up">
+      <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.18 1.48-4.97 2.31-8.16 2.31-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+      Avaliações verificadas no Google Meu Negócio
+    </div>
+
+    <div class="reviews-carousel" aria-label="Depoimentos de clientes" role="region">
+      <div class="reviews-track" id="reviews-track">
+        <div class="review-card">
+          <div class="review-stars" aria-label="5 estrelas">⭐⭐⭐⭐⭐</div>
+          <p class="review-text">"Instalei o Maxtemp I Full Inverter e a diferença na conta foi imediata. Economiei mais de 70% em relação ao aquecedor elétrico que usava antes. Minha piscina fica perfeita o ano todo."</p>
+          <div class="review-author">
+            <div class="review-avatar" aria-hidden="true">RC</div>
+            <div>
+              <div class="review-name">Ricardo C.</div>
+              <div class="review-location">São Paulo, SP</div>
+            </div>
+          </div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars" aria-label="5 estrelas">⭐⭐⭐⭐⭐</div>
+          <p class="review-text">"Produto excepcional. O suporte foi incrível, desde a escolha do modelo até a instalação. Em pleno inverno minha piscina está a 29°C. Nunca mais vou deixar a piscina parada."</p>
+          <div class="review-author">
+            <div class="review-avatar" aria-hidden="true">MA</div>
+            <div>
+              <div class="review-name">Marcos A.</div>
+              <div class="review-location">Campinas, SP</div>
+            </div>
+          </div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars" aria-label="5 estrelas">⭐⭐⭐⭐⭐</div>
+          <p class="review-text">"Fiquei cético no início, mas os números não mentem. Minha conta de luz praticamente não subiu com o aquecedor ligado. Equipamento silencioso, inteligente e de alta qualidade."</p>
+          <div class="review-author">
+            <div class="review-avatar" aria-hidden="true">PL</div>
+            <div>
+              <div class="review-name">Paulo L.</div>
+              <div class="review-location">Curitiba, PR</div>
+            </div>
+          </div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars" aria-label="5 estrelas">⭐⭐⭐⭐⭐</div>
+          <p class="review-text">"O controle pelo Wi-Fi é fantástico. Chego em casa e a piscina já está na temperatura certa. A equipe da Maxtemp é muito profissional — superou todas as minhas expectativas."</p>
+          <div class="review-author">
+            <div class="review-avatar" aria-hidden="true">AS</div>
+            <div>
+              <div class="review-name">Ana S.</div>
+              <div class="review-location">Rio de Janeiro, RJ</div>
+            </div>
+          </div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars" aria-label="5 estrelas">⭐⭐⭐⭐⭐</div>
+          <p class="review-text">"Indiquei para dois amigos depois de ver o resultado. Piscina aquecida o inverno inteiro com um custo que sequer percebo na conta. Investimento que se paga rapidíssimo."</p>
+          <div class="review-author">
+            <div class="review-avatar" aria-hidden="true">CF</div>
+            <div>
+              <div class="review-name">Carlos F.</div>
+              <div class="review-location">Belo Horizonte, MG</div>
+            </div>
+          </div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars" aria-label="5 estrelas">⭐⭐⭐⭐⭐</div>
+          <p class="review-text">"Empresa séria, produto premium. O trocador de titânio é detalhe que faz diferença na durabilidade. Já faz 3 anos que instalei e nunca precisei de manutenção. Recomendo!"</p>
+          <div class="review-author">
+            <div class="review-avatar" aria-hidden="true">JM</div>
+            <div>
+              <div class="review-name">Júlia M.</div>
+              <div class="review-location">Porto Alegre, RS</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="carousel-nav" role="group" aria-label="Navegação do carrossel">
+      <button class="carousel-btn" id="prev-btn" aria-label="Depoimento anterior">‹</button>
+      <div class="carousel-dots" role="tablist" aria-label="Selecionar depoimento">
+        <div class="cdot active" role="tab" aria-selected="true" aria-label="Depoimento 1"></div>
+        <div class="cdot" role="tab" aria-selected="false" aria-label="Depoimento 2"></div>
+        <div class="cdot" role="tab" aria-selected="false" aria-label="Depoimento 3"></div>
+        <div class="cdot" role="tab" aria-selected="false" aria-label="Depoimento 4"></div>
+      </div>
+      <button class="carousel-btn" id="next-btn" aria-label="Próximo depoimento">›</button>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FAQ ══ -->
+<section id="faq" aria-labelledby="faq-title">
+  <div class="container">
+    <div class="title-center fade-up">
+      <div class="section-badge">Perguntas Frequentes</div>
+      <h2 class="section-title" id="faq-title">Tire suas <em class="accent">dúvidas</em><br>antes de decidir.</h2>
+    </div>
+    <div class="faq-list fade-up" role="list">
+      <div class="faq-item" role="listitem">
+        <button class="faq-q" aria-expanded="false" aria-controls="faq-a1">
+          Como funciona a bomba de calor Maxtemp?
+          <span class="faq-arrow" aria-hidden="true">▼</span>
+        </button>
+        <div class="faq-a" id="faq-a1" role="region">
+          A bomba de calor Maxtemp funciona como um ar-condicionado inverso: em vez de remover o calor do ambiente, ela captura o calor natural do ar — mesmo em dias frios — e transfere para a água da piscina. O compressor Mitsubishi Inverter amplifica esse calor, entregando até 15,8 vezes mais energia do que consome. Por isso a economia é tão expressiva.
+        </div>
+      </div>
+      <div class="faq-item" role="listitem">
+        <button class="faq-q" aria-expanded="false" aria-controls="faq-a2">
+          Qual é o modelo ideal para minha piscina?
+          <span class="faq-arrow" aria-hidden="true">▼</span>
+        </button>
+        <div class="faq-a" id="faq-a2" role="region">
+          O modelo ideal depende do volume da sua piscina (comprimento × largura × profundidade), da temperatura ambiente da sua região e da temperatura-alvo desejada. Nossa equipe faz esse cálculo gratuitamente — basta enviar as medidas pelo WhatsApp e receber a indicação em minutos.
+        </div>
+      </div>
+      <div class="faq-item" role="listitem">
+        <button class="faq-q" aria-expanded="false" aria-controls="faq-a3">
+          Quanto vou economizar na conta de luz?
+          <span class="faq-arrow" aria-hidden="true">▼</span>
+        </button>
+        <div class="faq-a" id="faq-a3" role="region">
+          Comparado com uma resistência elétrica convencional, a economia pode chegar a 80%. Isso porque o COP 15,8 significa que para cada 1 kWh consumido, o Maxtemp I entrega 15,8 kWh de calor. Na prática, uma piscina de 50 m³ que custaria R$ 800/mês para aquecer com resistência passa a custar em torno de R$ 160/mês com o Maxtemp I Full Inverter.
+        </div>
+      </div>
+      <div class="faq-item" role="listitem">
+        <button class="faq-q" aria-expanded="false" aria-controls="faq-a4">
+          O aquecedor funciona no inverno, com temperatura baixa?
+          <span class="faq-arrow" aria-hidden="true">▼</span>
+        </button>
+        <div class="faq-a" id="faq-a4" role="region">
+          Sim. A tecnologia Full Inverter opera eficientemente mesmo com temperaturas externas abaixo de 10°C. A eficiência reduz levemente em temperaturas muito baixas, mas o equipamento continua aquecendo a piscina normalmente. Isso é o que diferencia a tecnologia inverter dos aquecedores convencionais.
+        </div>
+      </div>
+      <div class="faq-item" role="listitem">
+        <button class="faq-q" aria-expanded="false" aria-controls="faq-a5">
+          Qual a garantia do equipamento?
+          <span class="faq-arrow" aria-hidden="true">▼</span>
+        </button>
+        <div class="faq-a" id="faq-a5" role="region">
+          O Maxtemp I Full Inverter possui garantia de fábrica de 2 anos em todos os componentes. O trocador de calor em titânio tem garantia estendida contra corrosão. A Maxtemp oferece suporte técnico próprio em todo o Brasil com rede de assistência autorizada.
+        </div>
+      </div>
+      <div class="faq-item" role="listitem">
+        <button class="faq-q" aria-expanded="false" aria-controls="faq-a6">
+          A instalação é complicada? Quanto tempo leva?
+          <span class="faq-arrow" aria-hidden="true">▼</span>
+        </button>
+        <div class="faq-a" id="faq-a6" role="region">
+          A instalação padrão leva entre 4 a 8 horas e é realizada por técnicos certificados. O equipamento se conecta à casa de máquinas existente da piscina, sem necessidade de obras maiores. Após a instalação, nossa equipe configura o Wi-Fi e demonstra o uso do painel touch screen.
+        </div>
+      </div>
+      <div class="faq-item" role="listitem">
+        <button class="faq-q" aria-expanded="false" aria-controls="faq-a7">
+          O aquecedor funciona com água salgada ou com cloro?
+          <span class="faq-arrow" aria-hidden="true">▼</span>
+        </button>
+        <div class="faq-a" id="faq-a7" role="region">
+          Sim. O trocador de calor em titânio foi desenvolvido justamente para resistir à corrosão causada por cloro, sal e outros produtos químicos de tratamento de piscinas. É o material mais durável disponível para essa aplicação, sem necessidade de substituição durante a vida útil do equipamento.
+        </div>
+      </div>
+      <div class="faq-item" role="listitem">
+        <button class="faq-q" aria-expanded="false" aria-controls="faq-a8">
+          Como funciona o controle por Wi-Fi?
+          <span class="faq-arrow" aria-hidden="true">▼</span>
+        </button>
+        <div class="faq-a" id="faq-a8" role="region">
+          O Maxtemp I Full Inverter possui Wi-Fi integrado e se conecta ao aplicativo no seu smartphone. Você pode ligar, desligar, definir temperatura-alvo, criar programações semanais e monitorar o consumo em tempo real — de qualquer lugar com internet. Também é compatível com comandos por voz via assistentes virtuais.
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:48px" class="fade-up">
+      <p style="color:var(--c-muted);font-size:15px;margin-bottom:20px">Ainda tem dúvidas? Nossa equipe responde pelo WhatsApp.</p>
+      <a href="https://wa.me/5511999999999?text=Tenho+uma+duvida+sobre+o+aquecedor+Maxtemp" class="btn-primary" target="_blank" rel="noopener" style="display:inline-flex">
+        Tirar Dúvidas pelo WhatsApp
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" style="width:18px;height:18px"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="footer-main">
+    <div class="footer-brand">
+      <div class="footer-logo">
+        <img src="https://www.maxtemp.com.br/img/logo/logotipo.jpg" alt="Logo Maxtemp" style="filter:brightness(1.1)" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+        <span style="display:none;font-family:var(--font-head);font-size:24px;font-weight:800;color:#fff">MAX<span style="color:var(--c-orange)">TEMP</span></span>
+      </div>
+      <p class="footer-desc">Fabricante de aquecedores de piscina de alta performance desde 1996. Tecnologia Full Inverter com COP 15,8 para economizar até 80% na conta de luz.</p>
+      <div class="footer-social" aria-label="Redes sociais">
+        <a href="https://instagram.com/maxtemp" class="social-btn" target="_blank" rel="noopener" aria-label="Instagram Maxtemp">📷</a>
+        <a href="https://facebook.com/maxtemp" class="social-btn" target="_blank" rel="noopener" aria-label="Facebook Maxtemp">👍</a>
+        <a href="https://youtube.com/maxtemp" class="social-btn" target="_blank" rel="noopener" aria-label="YouTube Maxtemp">▶</a>
+        <a href="https://linkedin.com/company/maxtemp" class="social-btn" target="_blank" rel="noopener" aria-label="LinkedIn Maxtemp">in</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Produtos</h4>
+      <ul>
+        <li><a href="#produtos">Maxtemp I Full Inverter</a></li>
+        <li><a href="#produtos">Max Digital</a></li>
+        <li><a href="#produtos">Max Compacto</a></li>
+        <li><a href="https://www.maxtemp.com.br" target="_blank" rel="noopener">Catálogo Completo</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Empresa</h4>
+      <ul>
+        <li><a href="https://www.maxtemp.com.br/sobre" target="_blank" rel="noopener">Sobre a Maxtemp</a></li>
+        <li><a href="#diferenciais">Nossos Diferenciais</a></li>
+        <li><a href="#prova">Depoimentos</a></li>
+        <li><a href="https://www.maxtemp.com.br/blog" target="_blank" rel="noopener">Blog</a></li>
+      </ul>
+    </div>
+    <div class="footer-col footer-contact">
+      <h4>Contato</h4>
+      <p><strong>WhatsApp</strong><br>(11) 99999-9999</p>
+      <p><strong>E-mail</strong><br>contato@maxtemp.com.br</p>
+      <p><strong>Horário</strong><br>Seg–Sex 8h–18h<br>Sáb 8h–12h</p>
+      <a href="https://wa.me/5511999999999?text=Quero+um+orcamento" class="footer-wpp" target="_blank" rel="noopener">
+        📲 Solicitar Orçamento
+      </a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-seals" aria-label="Certificações">
+      <span class="fseal">✓ INMETRO</span>
+      <span class="fseal">✓ ANAPP</span>
+      <span class="fseal">✓ Compressor Mitsubishi</span>
+      <span class="fseal">✓ Fabricante desde 1996</span>
+    </div>
+    <p class="footer-copy">© 2025 Maxtemp Aquecedores. Todos os direitos reservados.</p>
+  </div>
+</footer>
+
+<!-- ══ WHATSAPP FLOAT ══ -->
+<div id="wpp-float" role="complementary" aria-label="Contato WhatsApp">
+  <div class="wpp-tooltip">Falar com especialista</div>
+  <a href="https://wa.me/5511999999999?text=Quero+um+orcamento+para+minha+piscina" class="wpp-btn" target="_blank" rel="noopener" aria-label="Entrar em contato pelo WhatsApp">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </a>
+</div>
+
+<script>
+// ── NAVBAR SCROLL ──
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('solid', window.scrollY > 60);
+}, {passive:true});
+
+// ── MOBILE MENU ──
+const ham = document.getElementById('ham-btn');
+const mobileMenu = document.getElementById('mobile-menu');
+const closeMenu = document.getElementById('close-menu');
+function closeMobile(){
+  mobileMenu.classList.remove('open');
+  ham.setAttribute('aria-expanded','false');
+}
+ham.addEventListener('click', () => {
+  mobileMenu.classList.toggle('open');
+  ham.setAttribute('aria-expanded', mobileMenu.classList.contains('open'));
+});
+closeMenu.addEventListener('click', closeMobile);
+mobileMenu.addEventListener('keydown', e => { if(e.key==='Escape') closeMobile(); });
+
+// ── FADE UP OBSERVER ──
+const fadeEls = document.querySelectorAll('.fade-up');
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if(e.isIntersecting){ e.target.classList.add('visible'); obs.unobserve(e.target); }
+  });
+}, {threshold:0.12});
+fadeEls.forEach(el => obs.observe(el));
+
+// ── FAQ ──
+document.querySelectorAll('.faq-q').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const item = btn.closest('.faq-item');
+    const wasOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => {
+      i.classList.remove('open');
+      i.querySelector('.faq-q').setAttribute('aria-expanded','false');
+    });
+    if(!wasOpen){
+      item.classList.add('open');
+      btn.setAttribute('aria-expanded','true');
+    }
+  });
+});
+
+// ── CAROUSEL ──
+const track = document.getElementById('reviews-track');
+const dots = document.querySelectorAll('.cdot');
+const cardW = 360 + 24;
+const visibleCards = Math.floor(track.parentElement.offsetWidth / cardW) || 1;
+const totalCards = track.children.length;
+const maxIndex = Math.max(0, totalCards - visibleCards);
+let currentIndex = 0;
+let autoInterval;
+
+function goTo(idx){
+  currentIndex = Math.max(0, Math.min(idx, maxIndex));
+  track.style.transform = `translateX(-${currentIndex * cardW}px)`;
+  dots.forEach((d,i) => {
+    d.classList.toggle('active', i === Math.round(currentIndex * (dots.length-1) / maxIndex));
+    d.setAttribute('aria-selected', i === Math.round(currentIndex * (dots.length-1) / maxIndex));
+  });
+}
+function startAuto(){ autoInterval = setInterval(() => goTo(currentIndex >= maxIndex ? 0 : currentIndex + 1), 4500); }
+function stopAuto(){ clearInterval(autoInterval); }
+
+document.getElementById('next-btn').addEventListener('click', () => { stopAuto(); goTo(currentIndex+1); startAuto(); });
+document.getElementById('prev-btn').addEventListener('click', () => { stopAuto(); goTo(currentIndex-1); startAuto(); });
+dots.forEach((d,i) => d.addEventListener('click', () => { stopAuto(); goTo(Math.round(i * maxIndex / (dots.length-1))); startAuto(); }));
+
+// Touch swipe
+let startX = 0;
+track.addEventListener('touchstart', e => { startX = e.touches[0].clientX; stopAuto(); }, {passive:true});
+track.addEventListener('touchend', e => {
+  const diff = startX - e.changedTouches[0].clientX;
+  if(Math.abs(diff) > 40) goTo(diff > 0 ? currentIndex+1 : currentIndex-1);
+  startAuto();
+}, {passive:true});
+
+startAuto();
+// Pause on hover
+track.addEventListener('mouseenter', stopAuto);
+track.addEventListener('mouseleave', startAuto);
+</script>
+</body>
+</html>
